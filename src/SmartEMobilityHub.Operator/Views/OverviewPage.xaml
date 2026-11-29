@@ -132,13 +132,17 @@
                                                 <TextBlock Text="{Binding ChargingText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{Binding ChargingBrush}" HorizontalAlignment="Right" />
                                             </Grid>
                                             <ProgressBar Style="{StaticResource Meter}" Value="{Binding ChargingPercent, Mode=OneWay}" Foreground="{Binding ChargingBrush}" />
-                                            <Grid Margin="0,10,0,0">
+                                            <!-- Hai dòng riêng: thẻ Hub hẹp thì "xe sẵn sàng" và "sạc trống" không còn đè chữ lên nhau. -->
+                                            <StackPanel Margin="0,10,0,0">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE804;" FontFamily="{StaticResource IconFont}" FontSize="12" Foreground="{DynamicResource Text2}" VerticalAlignment="Center" Margin="0,0,5,0" />
                                                     <TextBlock Text="{Binding VehiclesText}" Style="{StaticResource Caption}" />
                                                 </StackPanel>
-                                                <TextBlock Text="{Binding FreeChargersText}" Style="{StaticResource Caption}" HorizontalAlignment="Right" />
-                                            </Grid>
+                                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                                    <TextBlock Text="&#xE945;" FontFamily="{StaticResource IconFont}" FontSize="12" Foreground="{DynamicResource Text2}" VerticalAlignment="Center" Margin="0,0,5,0" />
+                                                    <TextBlock Text="{Binding FreeChargersText}" Style="{StaticResource Caption}" />
+                                                </StackPanel>
+                                            </StackPanel>
                                         </StackPanel>
                                     </Button>
                                 </DataTemplate>

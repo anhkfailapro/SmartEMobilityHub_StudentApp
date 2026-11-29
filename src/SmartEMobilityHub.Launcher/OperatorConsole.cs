@@ -27,6 +27,8 @@ public sealed class OperatorConsole : IOperatorConsole
     {
         if (_window is not null)
         {
+            // Cửa sổ đang thu nhỏ thì Activate() không hiện lại được: khôi phục trước rồi mới đưa lên trước.
+            if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
             _window.Activate();
             return;
         }

@@ -153,6 +153,7 @@ public sealed class MaintenanceRow
         TaskId = task.TaskId;
         StatusText = task.Status switch
         {
+            MaintenanceStatus.Assigned when task.AssignedTech is null => "Chờ phân công",
             MaintenanceStatus.Assigned => "Đã phân công",
             MaintenanceStatus.InProgress => "Đang thực hiện",
             MaintenanceStatus.Completed => "Hoàn thành",

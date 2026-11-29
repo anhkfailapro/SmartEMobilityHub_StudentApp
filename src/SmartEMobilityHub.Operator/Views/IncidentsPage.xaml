@@ -84,21 +84,10 @@
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Visibility="{Binding DetailVisibility}">
             <StackPanel>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel>
-                        <TextBlock Text="{Binding SelectedIncident.Title}" Style="{StaticResource H1}"
-                                   TextWrapping="Wrap" />
-                        <TextBlock Text="{Binding SelectedIncident.Meta}" Style="{StaticResource Caption}"
-                                   Margin="0,4,0,0" />
-                        <TextBlock Text="{Binding SelectedIncident.Id}" Style="{StaticResource Caption}"
-                                   Margin="0,2,0,0" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top"
-                                Margin="10,0,0,0">
+                <!-- Nhãn mức độ/trạng thái nằm trên tiêu đề: cột chi tiết hẹp thì tiêu đề không bị bẻ thành 3 dòng
+                     và dòng Hub · người báo không bị cắt. -->
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,8">
                         <Border Background="{Binding SelectedIncident.PriorityBrush}" CornerRadius="10"
                                 Padding="9,3" Margin="0,0,6,0">
                             <TextBlock Text="{Binding SelectedIncident.PriorityText}" Foreground="White"
@@ -110,7 +99,13 @@
                                        Foreground="{Binding SelectedIncident.StatusForeground}" FontSize="11" />
                         </Border>
                     </StackPanel>
-                </Grid>
+                    <TextBlock Text="{Binding SelectedIncident.Title}" Style="{StaticResource H1}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SelectedIncident.Meta}" Style="{StaticResource Caption}"
+                               TextWrapping="Wrap" Margin="0,4,0,0" />
+                    <TextBlock Text="{Binding SelectedIncident.Id}" Style="{StaticResource Caption}"
+                               Margin="0,2,0,0" />
+                </StackPanel>
 
                 <Border Background="{DynamicResource SurfaceAlt}" BorderBrush="{DynamicResource Border}"
                         BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,14,0,0">
